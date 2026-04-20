@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Helvetica Neue", Arial, sans-serif;
+  
+  --color-brand-red: #ef4444; 
+  --color-brand-dark: #0a0a0a;
+  --color-brand-charcoal: rgba(30,30,30,0.8);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-brand-dark text-white font-sans antialiased;
+    background-image: radial-gradient(circle at 1px 1px, #222 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+}
+
+@layer components {
+  .text-huge {
+    font-size: clamp(3rem, 12vw, 112px);
+    line-height: 0.9;
+    font-weight: 900;
+    letter-spacing: -4px;
+    text-transform: uppercase;
+  }
+
+  .card-glass {
+    @apply bg-brand-charcoal backdrop-blur-md border border-white/5;
+    box-shadow: 20px 20px 60px rgba(0,0,0,0.5);
+  }
+
+  .btn-primary {
+    @apply bg-brand-red hover:bg-red-600 text-white font-black py-4 px-8 rounded-full transition-all duration-300 uppercase tracking-widest text-xs active:scale-95 text-center;
+  }
+  .btn-secondary {
+    @apply bg-white hover:bg-brand-red hover:text-white text-brand-dark font-black py-4 px-8 rounded-2xl transition-all duration-300 uppercase tracking-widest text-xs active:scale-95 text-center;
+  }
+  .btn-outline {
+    @apply border-2 border-white/20 hover:border-white text-white font-black py-3 px-8 rounded-2xl transition-all duration-300 uppercase tracking-widest text-xs active:scale-95 text-center;
+  }
+}
